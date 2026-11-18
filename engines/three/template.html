@@ -476,7 +476,9 @@ function lightsAt(T, c) {
   const A = LROWS[i], B = LROWS[Math.min(i + 1, LROWS.length - 1)], k = B[0] > A[0] ? sm(A[0], B[0], T) : 1, a = A[1], b = B[1], col = (x, y) => C1.set(x).lerp(C2.set(y), k), o = c.o, off = mixv(a[1], b[1], k);
   BG.copy(col(a[0], b[0])); scene.background = BG; scene.fog.color.copy(BG);
   const s = c.s, W3 = v => norm3(mixv(apM(c.a.M, v), apM(c.b.M, v), c.k)).map(q => q * Math.hypot(...v) * s);   // a level offset, turned and scaled into the world
-  const half = Math.max(mix(A[2], B[2], k), c.sh, mix(7, 22, c.w)) * s, tg = c.w > 0.5 ? o : c.l, so = norm3(W3(off)).map(v => v * (half + 15 * s)), fo = W3([5, 6, 10]);   // the shadow box follows what the camera looks at
+  const half = Math.max(mix(A[2], B[2], k), c.sh, mix(7, 22, c.w)) * s; let tg = c.w > 0.5 ? o : c.l; const so = norm3(W3(off)).map(v => v * (half + 15 * s)), fo = W3([5, 6, 10]);   // the shadow box follows what the camera looks at
+  { const tx = 2 * half / sun.shadow.mapSize.x, fw = norm3(so.map(v => -v)), rt = norm3(cross3(fw, Math.abs(fw[1]) > 0.99 ? [1, 0, 0] : [0, 1, 0])), uv = cross3(rt, fw), ra = Math.round(dot3(tg, rt) / tx) * tx, rb = Math.round(dot3(tg, uv) / tx) * tx, rc = dot3(tg, fw);
+    tg = [0, 1, 2].map(i => rt[i] * ra + uv[i] * rb + fw[i] * rc); }   // snap the shadow box to whole shadow-map texels, so shadow edges don't crawl as the camera moves
   sun.position.set(tg[0] + so[0], tg[1] + so[1], tg[2] + so[2]); sun.target.position.set(...tg); sun.color.copy(col(a[2], b[2])); sun.intensity = mix(a[3], b[3], k);
   fill.color.copy(col(a[4], b[4])); fill.intensity = mix(a[5], b[5], k); fill.position.set(o[0] + fo[0], o[1] + fo[1], o[2] + fo[2]); fill.target.position.set(o[0] + c.u[0] * 2 * s, o[1] + c.u[1] * 2 * s, o[2] + c.u[2] * 2 * s);
   hemi.intensity = mix(a[6], b[6], k); hemi.color.copy(BG).lerp(WHITE, 0.4);

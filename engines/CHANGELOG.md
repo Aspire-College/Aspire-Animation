@@ -2,6 +2,10 @@
 
 Newest first. One line per change: the engine, what changed, and why.
 
+## 2026-11-18 — steady shadows
+
+- **three:** `lightsAt` snaps the sun's shadow box to whole shadow-map texels. The box follows the camera's look-at, so before this its texel grid slid a fraction every frame and every shadow edge crawled and flickered during camera moves (very visible with flat two-tone shading).
+
 ## 2026-11-13 — check harness reads the right script
 
 - **three, hybrid:** `build.py --check` cut the page's module at the last `</script>`, which since the reel source was embedded is the `reel-source` block, so every check reported a false SYNTAX ERROR and skipped the frame-by-frame harness. It now cuts at the module's own `</script>`.
