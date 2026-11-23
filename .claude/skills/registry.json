@@ -13,7 +13,7 @@
       "kind": "engine",
       "engine": "three",
       "parent": null,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "origin": "claude.ai account skill reel-creator-3d, imported 2026-10-30",
       "summary": "3D Three.js reels: clay dioramas in one sky, cinematic camera, story lighting"
     },
